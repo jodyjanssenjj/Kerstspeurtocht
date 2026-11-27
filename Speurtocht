@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kerstspeurtocht – Help Kerstkat Noortje</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;background:#f6f3ed;color:#243126;margin:0;padding:20px}
+main{max-width:680px;margin:auto;background:white;border-radius:18px;padding:24px;box-shadow:0 4px 18px #0001}
+h1{font-size:1.6rem} .muted{color:#58645a} .option{display:block;border:1px solid #ccd5ca;border-radius:12px;padding:13px;margin:10px 0;cursor:pointer}
+button{background:#176b43;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:1rem;cursor:pointer}
+button:disabled{opacity:.5} #feedback{font-weight:700;margin:16px 0} .progress{height:8px;background:#e6ebe5;border-radius:9px;overflow:hidden} #bar{height:100%;background:#258453;width:0}
+</style></head><body><main>
+<h1>🎄🐾 Help Kerstkat Noortje! 🐾🎄</h1>
+<p id="intro">Noortje heeft jouw hulp nodig! Beantwoord de 10 vragen over dieren en kerst. Kies een antwoord; je ziet meteen of het goed is. Bij een fout antwoord mag je opnieuw proberen.</p>
+<div class="progress"><div id="bar"></div></div><p class="muted" id="count">Vraag 1 van 10</p>
+<section id="quiz"><h2 id="question"></h2><div id="options"></div><p id="feedback" aria-live="polite"></p><button id="next" disabled>Volgende vraag</button></section>
+<section id="done" hidden><h2>🎉 Hoera, speurneus!</h2><p>Je hebt alle 10 vragen goed beantwoord en Noortje geholpen! Dankzij jou kunnen de dieren van Dierenasiel Zwolle genieten van een warme, liefdevolle kerst. Je bent een echte Kerstheld! ❤️🐾</p></section>
+</main><script>
+const data=[["Hoeveel uur slaapt een kat gemiddeld per dag?", ["4 uur", "8 uur", "16 uur"], 2], ["Welk dier kan beter ruiken?", ["Hond", "Kat", "Konijn"], 0], ["Waarom spinnen katten vaak?", ["Omdat ze boos zijn", "Omdat ze zich prettig voelen", "Omdat ze slapen"], 1], ["Wat doet een dierenambulance?", ["Alleen honden uitlaten", "Dieren in nood helpen en vervoeren", "Dieren wassen"], 1], ["Hoeveel levens heeft een kat volgens het bekende gezegde?", ["9", "3", "12"], 0], ["Welke snack is NIET geschikt voor honden?", ["Hondensnoepje", "Wortel", "Chocolade"], 2], ["Wat hebben katten aan hun gezicht om te voelen waar ze langs passen?", ["Snorharen", "Wimpers", "Oren"], 0], ["Wat hoort bij kerst?", ["Strandbal", "Kerstboom", "Zwemband"], 1], ["Hoe noem je een jonge kat?", ["Kitten", "Puppy", "Veulen"], 0], ["Waar staan alle dieren hier op te wachten?", ["Vakantie", "Een nieuw thuis", "Rijles"], 1]];
+let idx=0, locked=false;
+const q=document.getElementById('question'), opts=document.getElementById('options'), fb=document.getElementById('feedback'), next=document.getElementById('next');
+function render(){locked=false; const item=data[idx]; document.getElementById('count').textContent=`Vraag ${idx+1} van ${data.length}`;document.getElementById('bar').style.width=(idx/data.length*100)+'%';q.textContent=item[0];opts.innerHTML='';fb.textContent='';next.disabled=true;next.textContent=idx===data.length-1?'Afronden':'Volgende vraag';
+item[1].forEach((v,j)=>{const b=document.createElement('button');b.className='option';b.type='button';b.style.width='100%';b.style.background='white';b.style.color='#243126';b.textContent=v;b.onclick=()=>{if(locked)return;if(j===item[2]){locked=true;fb.textContent='🐾 Goed gedaan! Dat is helemaal juist!';fb.style.color='#176b43';next.disabled=false;[...opts.children].forEach(x=>x.disabled=true);}else{fb.textContent='Miauw… dat is niet helemaal goed. Probeer nog eens!';fb.style.color='#a33b2d';}};opts.appendChild(b);});
+}
+next.onclick=()=>{idx++;if(idx<data.length)render();else{document.getElementById('quiz').hidden=true;document.getElementById('intro').hidden=true;document.getElementById('count').hidden=true;document.getElementById('bar').style.width='100%';document.getElementById('done').hidden=false;}};
+render();
+</script></body></html>
